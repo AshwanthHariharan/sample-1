@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | OM Sri Sakthidharan Astro Research & Training Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #10213b;
+    padding-left: 12.1%;
+    position: relative;
+  }
+
+  @media (max-width: 1200px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+      padding-left: 0;
+    }
+  }
+
+  /* ===== FIXED LEFT SIDEBAR ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12.1%;
+    height: 100vh;
+    background: transparent;
+    border-right: none;
+    z-index: 100;
+  }
+
+  .brand {
+    position: absolute;
+    top: 15.6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(10px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #f6e7c4;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.82vw, 13px);
+    color: #e4cf9f;
+  }
+
+  .nav-item {
+    position: absolute;
+    left: 5.5%;
+    width: 89%;
+    height: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: 0 clamp(6px, 0.85vw, 14px);
+    border-radius: 999px;
+    font-size: clamp(9px, 0.95vw, 16px);
+    font-weight: 500;
+    color: #e4d6b8;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(9px, 1vw, 16px);
+    width: clamp(12px, 1.2vw, 20px);
+    text-align: center;
+    color: #e8d4a2;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+  .nav-item.active i.nav-icon { color: #071427; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(6px, 0.64vw, 11px);
+    opacity: 0.85;
+  }
+
+  /* 7 evenly spaced items from 28% to 64% */
+  .nav-home      { top: 28%; }
+  .nav-about     { top: 34%; }
+  .nav-services  { top: 40%; }
+  .nav-horoscope { top: 46%; }
+  .nav-blog      { top: 52%; }
+  .nav-gallery   { top: 58%; }
+  .nav-contact   { top: 64%; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .about-hero {
+    text-align: center;
+    margin-bottom: 42px;
+  }
+
+  .about-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .about-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .about-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  .institution-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(141, 108, 43, 0.55);
+    background: rgba(251, 242, 225, 0.85);
+    font-size: clamp(11px, 0.88vw, 13px);
+    color: #4f3a10;
+    letter-spacing: 0.4px;
+  }
+
+  .section-grid { display: grid; gap: 26px; }
+
+  .card {
+    background: rgba(251, 242, 225, 0.92);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-dark {
+    background: rgba(251, 242, 225, 0.88);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-heading {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #0c1c36;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-heading i { color: #b78d3b; font-size: 1.1em; }
+
+  .card-dark .card-heading { color: #0c1c36; }
+  .card-dark .card-heading i { color: #b78d3b; }
+
+  .card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.68;
+    color: #23344f;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card-dark p { color: #23344f; }
+
+  /* ===== FOUNDER PHOTO + BIO LAYOUT ===== */
+  .founder-profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  .founder-photo {
+    flex-shrink: 0;
+    width: 165px;
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #b78d3b;
+    background: rgba(183, 141, 59, 0.14);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .founder-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .founder-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #7a5615;
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+  }
+
+  .founder-photo-placeholder i {
+    font-size: 1.8rem;
+    color: #b78d3b;
+  }
+
+  .founder-bio { flex: 1; min-width: 0; }
+
+  .founder-badge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .founder-badge span {
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(183, 141, 59, 0.18);
+    color: #6f5119;
+    border: 1px solid rgba(183, 141, 59, 0.4);
+  }
+
+  .styled-list {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    margin-top: 8px;
+  }
+  .styled-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(13.5px, 1vw, 15.5px);
+    line-height: 1.55;
+    color: #23344f;
+  }
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b78d3b;
+    font-size: 0.88em;
+  }
+
+  .card-dark .styled-list li { color: #23344f; }
+  .card-dark .styled-list li::before { color: #b78d3b; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong {
+    color: #0c1c36;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { padding-left: 0; }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1px solid rgba(202, 160, 75, 0.35);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.55);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      position: relative;
+      left: auto;
+      top: auto !important;
+      width: 100%;
+      height: 46px;
+      font-size: 15px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon { font-size: 15px; width: 20px; }
+    .nav-arrow { font-size: 11px; }
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card, .card-dark { padding: 24px 22px; }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .page-container { padding: 56px 14px 64px; }
+    .about-hero { margin-bottom: 28px; }
+    .about-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .about-subtitle { font-size: clamp(12px, 3vw, 15px); }
+
+    .founder-profile {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .founder-photo {
+      width: 150px;
+      height: 180px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .card, .card-dark { padding: 18px 16px; border-radius: 14px; }
+    .nav-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home">
+    <i class="fa-solid fa-house nav-icon"></i>
+    <span>Home</span>
+  </a>
+  <a href="about.html" class="nav-item nav-about active">
+    <i class="fa-regular fa-user nav-icon"></i>
+    <span>About Us</span>
+  </a>
+  <a href="services.html" class="nav-item nav-services">
+    <i class="fa-solid fa-star-of-david nav-icon"></i>
+    <span>Services</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="horoscope.html" class="nav-item nav-horoscope">
+    <i class="fa-solid fa-dharmachakra nav-icon"></i>
+    <span>Horoscope</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="blog.html" class="nav-item nav-blog">
+    <i class="fa-solid fa-award nav-icon"></i>
+    <span>Blog</span>
+  </a>
+  <a href="gallery.html" class="nav-item nav-gallery">
+    <i class="fa-solid fa-images nav-icon"></i>
+    <span>Gallery</span>
+  </a>
+  <a href="contact.html" class="nav-item nav-contact">
+    <i class="fa-solid fa-phone nav-icon"></i>
+    <span>Contact</span>
+  </a>
+</aside>
+
+<main class="page-container">
+
+  <section class="about-hero">
+    <div class="about-eyebrow">About Our Institution &amp; Founder</div>
+    <h1 class="about-h1">OM Sri Sakthidharan<br>Astro Research &amp; Training Center</h1>
+    <p class="about-subtitle">Thirumana Thangavel Center® — Preserving Traditional Astrology, Advancing Vedic Knowledge</p>
+
+    <div class="lotus-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 16" fill="#caa04b">
+        <path d="M12 1 C14 6 17 8 12 13 C7 8 10 6 12 1 Z"/>
+        <path d="M12 13 C9 8 4 9 2 13 C6 14 9 14 12 13 Z" opacity="0.8"/>
+        <path d="M12 13 C15 8 20 9 22 13 C18 14 15 14 12 13 Z" opacity="0.8"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+
+    <div class="institution-badge">
+      Registered Trademark | Sivakasi, Virudhunagar District, Tamil Nadu, India
+    </div>
+  </section>
+
+  <div class="section-grid">
+
+    <!-- FOUNDER STORY + PHOTO SLOT -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-user-tie"></i> About the Founder – Saravanan</h2>
+
+      <div class="founder-profile">
+        <!-- PHOTO SLOT: replace founder.png with the real photo file -->
+        <div class="founder-photo">
+          <img
+            src="founder.png"
+            alt="Saravanan – Founder"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <div class="founder-photo-placeholder" style="display:none;">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Founder Photo<br>(founder.png)</span>
+          </div>
+        </div>
+
+        <div class="founder-bio">
+          <div class="founder-badge">
+            <span>Third Generation Astrologer</span>
+            <span>Master of Vedic Astrology</span>
+            <span>Astrology Researcher &amp; Consultant</span>
+            <span>6 Years Experience (2019–2025)</span>
+          </div>
+
+          <p>
+            <strong>Saravanan</strong> is a third-generation astrologer from Sivakasi, Tamil Nadu, carrying forward a distinguished family tradition. His father was a well-known astrologer in the Sivakasi region, and his grandfather was also an astrologer. Inspired by this heritage, he has dedicated himself to learning, practising, and researching both traditional and contemporary astrological systems.
+          </p>
+
+          <p>
+            With approximately six years of astrological experience (2019–2025), he combines traditional family wisdom with formal academic education and specialised training in KP System, Nadi Astrology, Medical Astrology, Vastu, Palmistry, Numerology, and Prasannam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & TRAINING -->
+    <div class="two-col">
+      <section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-graduation-cap"></i> Academic Qualifications</h2>
+        <ul class="styled-list">
+          <li>Diploma in Electrical &amp; Electronics Engineering – 2006</li>
+          <li>Bachelor of Engineering in Electrical &amp; Electronics Engineering – 2014</li>
+          <li>Master of Vedic Astrology – Sanskrit Ancient Yoga University, Germany – July 2024</li>
+          <li>Registration No.: 2024/03/MAVA/0051</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-heading"><i class="fa-solid fa-book-open"></i> Astrology Education &amp; Training</h2>
+        <ul class="styled-list">
+          <li>Srihari Jodhida Vidyalayam, Theni (2019–2023)</li>
+          <li>Acharya Institute, Chennai</li>
+          <li>Gnana Gurugulam Jodhida Payirchi Nilayam, Tirupur</li>
+          <li>Heal World, Kolkata – Navagraha Astro Workshop, Palmistry &amp; Vedic Wisdom (2021)</li>
+          <li>Sahil Kothari Trading &amp; Consultancy – KP System &amp; Medical Astrology (2021)</li>
+          <li>The Divine Grace – Yantra Landing Course (2022)</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- VISION & MISSION -->
+    <div class="two-col">
+      <section class="card-dark">
+        <h2 class="card-heading"><i class="fa-solid fa-eye"></i> Our Vision</h2>
+        <p>
+          To preserve, promote and develop traditional Indian astrology through systematic learning, research, training and knowledge-sharing activities while connecting traditional wisdom with contemporary approaches.
+        </p>
+      </section>
+
+      <section class="card-dark">
+        <h2 class="card-heading"><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+        <ul class="styled-list">
+          <li>To preserve the traditional astrological heritage passed down through generations</li>
+          <li>To promote Vedic Astrology and traditional methodologies</li>
+          <li>To conduct astrology research and educational programmes</li>
+          <li>To provide professional astrology consultation</li>
+          <li>To encourage the next generation to learn traditional astrological sciences</li>
+          <li>To create awareness of Indian astrological heritage at national and international levels</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- INSTITUTIONAL IDENTITY -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-building-columns"></i> Institutional Identity</h2>
+      <p><strong>OM Sri Sakthidharan Astro Research &amp; Training Center</strong></p>
+      <p><strong>Thirumana Thangavel Center®</strong></p>
+      <p>Founder: Saravanan — Third Generation Astrologer, Master of Vedic Astrology, Astrology Researcher &amp; Consultant</p>
+      <p>Location: Sivakasi, Virudhunagar District, Tamil Nadu, India</p>
+      <p style="margin-top:8px; color:#8d6c2b; font-weight:600;">
+        Traditional Heritage | Professional Astrology | Research | Training | Consultation
+      </p>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <strong>OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+    Thirumana Thangavel Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India
+  </footer>
+
+</main>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarNav = document.getElementById('sidebarNav');
+
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = sidebarNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    hamburgerBtn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  sidebarNav.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      sidebarNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+</script>
+
+</body>
+</html>

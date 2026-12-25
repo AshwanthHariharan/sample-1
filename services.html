@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | OM Sri Sakthidharan Astro Research & Training Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #10213b;
+    padding-left: 12.1%;
+    position: relative;
+  }
+
+  @media (max-width: 1200px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+      padding-left: 0;
+    }
+  }
+
+  /* ===== FIXED LEFT SIDEBAR ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12.1%;
+    height: 100vh;
+    background: transparent;
+    border-right: none;
+    z-index: 100;
+  }
+
+  .brand {
+    position: absolute;
+    top: 15.6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(10px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #f6e7c4;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.82vw, 13px);
+    color: #e4cf9f;
+  }
+
+  .nav-item {
+    position: absolute;
+    left: 5.5%;
+    width: 89%;
+    height: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: 0 clamp(6px, 0.85vw, 14px);
+    border-radius: 999px;
+    font-size: clamp(9px, 0.95vw, 16px);
+    font-weight: 500;
+    color: #e4d6b8;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(9px, 1vw, 16px);
+    width: clamp(12px, 1.2vw, 20px);
+    text-align: center;
+    color: #e8d4a2;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+  .nav-item.active i.nav-icon { color: #071427; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(6px, 0.64vw, 11px);
+    opacity: 0.85;
+  }
+
+  /* 7 evenly spaced items from 28% to 64% */
+  .nav-home      { top: 28%; }
+  .nav-about     { top: 34%; }
+  .nav-services  { top: 40%; }
+  .nav-horoscope { top: 46%; }
+  .nav-blog      { top: 52%; }
+  .nav-gallery   { top: 58%; }
+  .nav-contact   { top: 64%; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-hero {
+    text-align: center;
+    margin-bottom: 42px;
+  }
+
+  .page-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .page-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .page-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  .section-grid { display: grid; gap: 26px; }
+
+  .card {
+    background: rgba(251, 242, 225, 0.92);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-dark {
+    background: rgba(251, 242, 225, 0.88);
+    color: #10213b;
+    border-radius: 18px;
+    padding: 32px 34px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+
+  .card-heading {
+    font-family: 'Lora', serif;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+    color: #0c1c36;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-heading i { color: #b78d3b; font-size: 1.1em; }
+
+  .card-dark .card-heading { color: #0c1c36; }
+  .card-dark .card-heading i { color: #b78d3b; }
+
+  .card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(14px, 1.02vw, 16px);
+    line-height: 1.68;
+    color: #23344f;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card-dark p { color: #23344f; }
+
+  /* ===== CONSULTATION SPLIT + EXPANDABLE BOXES ===== */
+  .consult-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 14px;
+    align-items: start;
+  }
+
+  .consult-card {
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(183, 141, 59, 0.12);
+    border: 1px solid rgba(183, 141, 59, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .consult-card:hover {
+    background: rgba(183, 141, 59, 0.18);
+  }
+
+  .consult-card.active {
+    background: rgba(251, 242, 225, 0.98);
+    border-color: #b78d3b;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+  }
+
+  .consult-card h3 {
+    font-family: 'Lora', serif;
+    font-size: clamp(15px, 1.2vw, 18px);
+    color: #0c1c36;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .consult-card h3 i { color: #b78d3b; }
+
+  .consult-card .consult-desc {
+    font-family: 'Lora', serif;
+    font-size: clamp(13px, 0.95vw, 15px);
+    color: #34455f;
+    margin: 0;
+  }
+
+  .consult-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7a5615;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .consult-extra {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    margin-top: 0;
+  }
+
+  .consult-card.active .consult-extra {
+    max-height: 420px;
+    opacity: 1;
+    margin-top: 8px;
+  }
+
+  .consult-extra-inner {
+    padding-top: 14px;
+    border-top: 1px dashed rgba(183, 141, 59, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .consult-extra-inner p {
+    margin: 0;
+    font-family: 'Lora', serif;
+    font-size: clamp(13px, 0.95vw, 14.5px);
+    color: #23344f;
+    line-height: 1.55;
+  }
+
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #0c1c36;
+    font-size: clamp(14px, 1vw, 16px);
+  }
+
+  .contact-line i { color: #b78d3b; }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #132845 0%, #07162b 100%);
+    color: #f4e4be;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #caa04b;
+    width: fit-content;
+  }
+
+  .map-frame {
+    width: 100%;
+    height: 190px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    margin-top: 4px;
+  }
+
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* ===== SUBPAGES GRID ===== */
+  .subpages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .subpage-link {
+    display: block;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(183, 141, 59, 0.1);
+    border: 1px solid rgba(183, 141, 59, 0.34);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .subpage-link:hover {
+    transform: translateY(-2px);
+    background: rgba(183, 141, 59, 0.18);
+  }
+
+  .subpage-link h3 {
+    font-family: 'Lora', serif;
+    font-size: clamp(15px, 1.2vw, 18px);
+    color: #0c1c36;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .subpage-link h3 span.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #b78d3b;
+    color: #fbf2e1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .subpage-link p {
+    font-family: 'Lora', serif;
+    font-size: clamp(13px, 0.95vw, 15px);
+    color: #34455f;
+    margin: 0;
+  }
+
+  /* ===== STUDY CENTER 4.1 / 4.2 / 4.3 ===== */
+  .study-subgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .study-subitem {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(183, 141, 59, 0.1);
+    border: 1px solid rgba(183, 141, 59, 0.3);
+  }
+
+  .study-subitem h4 {
+    font-family: 'Lora', serif;
+    font-size: clamp(13.5px, 1vw, 15.5px);
+    color: #0c1c36;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .study-subitem h4 i { color: #b78d3b; }
+  .study-subitem p { font-size: clamp(12.5px, 0.9vw, 14px); color: #34455f; margin: 0; }
+
+  /* ===== PAYMENT ===== */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+    align-items: start;
+  }
+
+  .payment-box {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(183, 141, 59, 0.12);
+    border: 1px solid rgba(183, 141, 59, 0.34);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .payment-box i { font-size: 1.7rem; color: #b78d3b; flex-shrink: 0; }
+  .payment-box h4 {
+    font-family: 'Lora', serif;
+    font-size: clamp(14.5px, 1.1vw, 16.5px);
+    color: #0c1c36;
+    margin-bottom: 3px;
+  }
+  .payment-box p { font-size: clamp(12.5px, 0.92vw, 14px); color: #34455f; margin: 0; }
+
+  /* ===== QR CODE PROVISION ===== */
+  .qr-box {
+    cursor: pointer;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .qr-box:hover {
+    background: rgba(183, 141, 59, 0.18);
+  }
+
+  .qr-box.active {
+    background: rgba(251, 242, 225, 0.98);
+    border-color: #b78d3b;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+  }
+
+  .qr-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .qr-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7a5615;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qr-extra {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    margin-top: 0;
+  }
+
+  .qr-box.active .qr-extra {
+    max-height: 360px;
+    opacity: 1;
+    margin-top: 14px;
+  }
+
+  .qr-extra-inner {
+    padding-top: 14px;
+    border-top: 1px dashed rgba(183, 141, 59, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .qr-frame {
+    width: 170px;
+    height: 170px;
+    padding: 8px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 2px solid #b78d3b;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .qr-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .qr-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #7a5615;
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 10px;
+    background: radial-gradient(circle at center, #fbf2e1 0%, #e6d2a8 100%);
+  }
+
+  .qr-fallback i {
+    font-size: 2rem;
+    color: #b78d3b;
+  }
+
+  .qr-caption {
+    font-family: 'Lora', serif;
+    font-size: clamp(12.5px, 0.9vw, 14px);
+    color: #23344f;
+    margin: 0;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong {
+    color: #0c1c36;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { padding-left: 0; }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1px solid rgba(202, 160, 75, 0.35);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.55);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      position: relative;
+      left: auto;
+      top: auto !important;
+      width: 100%;
+      height: 46px;
+      font-size: 15px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon { font-size: 15px; width: 20px; }
+    .nav-arrow { font-size: 11px; }
+  }
+
+  @media (max-width: 900px) {
+    .consult-grid,
+    .subpages-grid,
+    .study-subgrid,
+    .payment-grid {
+      grid-template-columns: 1fr;
+    }
+    .card, .card-dark { padding: 24px 22px; }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .page-container { padding: 56px 14px 64px; }
+    .page-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .page-subtitle { font-size: clamp(12px, 3vw, 15px); }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .card, .card-dark { padding: 18px 16px; border-radius: 14px; }
+    .nav-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home">
+    <i class="fa-solid fa-house nav-icon"></i>
+    <span>Home</span>
+  </a>
+  <a href="about.html" class="nav-item nav-about">
+    <i class="fa-regular fa-user nav-icon"></i>
+    <span>About Us</span>
+  </a>
+  <a href="services.html" class="nav-item nav-services active">
+    <i class="fa-solid fa-star-of-david nav-icon"></i>
+    <span>Services</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="horoscope.html" class="nav-item nav-horoscope">
+    <i class="fa-solid fa-dharmachakra nav-icon"></i>
+    <span>Horoscope</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="blog.html" class="nav-item nav-blog">
+    <i class="fa-solid fa-award nav-icon"></i>
+    <span>Blog</span>
+  </a>
+  <a href="gallery.html" class="nav-item nav-gallery">
+    <i class="fa-solid fa-images nav-icon"></i>
+    <span>Gallery</span>
+  </a>
+  <a href="contact.html" class="nav-item nav-contact">
+    <i class="fa-solid fa-phone nav-icon"></i>
+    <span>Contact</span>
+  </a>
+</aside>
+
+<main class="page-container">
+
+  <section class="page-hero">
+    <div class="page-eyebrow">Page 3 — Services</div>
+    <h1 class="page-h1">Astrology Consultation</h1>
+    <p class="page-subtitle">Click a consultation box below to view direct contact or location details</p>
+
+    <div class="lotus-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 16" fill="#caa04b">
+        <path d="M12 1 C14 6 17 8 12 13 C7 8 10 6 12 1 Z"/>
+        <path d="M12 13 C9 8 4 9 2 13 C6 14 9 14 12 13 Z" opacity="0.8"/>
+        <path d="M12 13 C15 8 20 9 22 13 C18 14 15 14 12 13 Z" opacity="0.8"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+  </section>
+
+  <div class="section-grid">
+
+    <!-- ONLINE & OFFLINE CONSULTATION (EXPANDABLE) -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-star-of-david"></i> Astrology Consultation</h2>
+      <p>Choose between remote online consultation or direct in-person offline consultation at our Sivakasi centre:</p>
+
+      <div class="consult-grid">
+
+        <!-- 1) ONLINE CONSULTATION -->
+        <div class="consult-card" id="onlineBox" role="button" tabindex="0" aria-expanded="false">
+          <h3><i class="fa-solid fa-laptop"></i> 1) Online Consultation</h3>
+          <p class="consult-desc">Horoscope analysis, marriage matching, career, and remedies provided remotely via phone, WhatsApp, or video call.</p>
+          <span class="consult-hint"><i class="fa-solid fa-hand-pointer"></i> Click to show direct contact</span>
+
+          <div class="consult-extra">
+            <div class="consult-extra-inner">
+              <p><strong>Speak directly with the astrologer:</strong></p>
+              <!-- CHANGE PHONE NUMBER BELOW -->
+              <div class="contact-line">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+919876543210" style="color:#0c1c36; text-decoration:none;">+91 98765 43210</a>
+              </div>
+              <p><strong>Consultation Hours:</strong> Mon – Sat, 9:00 AM – 7:00 PM (IST)<br>Phone / WhatsApp / Video Call</p>
+              <a href="tel:+919876543210" class="btn-action">
+                <i class="fa-solid fa-phone"></i> Call Now
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) OFFLINE CONSULTATION -->
+        <div class="consult-card" id="offlineBox" role="button" tabindex="0" aria-expanded="false">
+          <h3><i class="fa-solid fa-location-dot"></i> 2) Offline Consultation</h3>
+          <p class="consult-desc">Visit our centre in Sivakasi, Virudhunagar District, Tamil Nadu for direct in-person consultation and horoscope review.</p>
+          <span class="consult-hint"><i class="fa-solid fa-hand-pointer"></i> Click to show Google Maps location</span>
+
+          <div class="consult-extra">
+            <div class="consult-extra-inner">
+              <p><strong>Centre Address:</strong><br>
+                OM Sri Sakthidharan Astro Research &amp; Training Center,<br>
+                Sivakasi, Virudhunagar District, Tamil Nadu, India.
+              </p>
+
+              <div class="map-frame">
+                <iframe
+                  src="https://www.google.com/maps?q=OM+SRI+SAKTHIDHARAN+Astro+Research+&+Training+Center,+Sivakasi,+Virudhunagar+District,+Tamil+Nadu&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Centre Location on Google Maps">
+                </iframe>
+              </div>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=OM+SRI+SAKTHIDHARAN+Astro+Research+&+Training+Center,Sivakasi,+Virudhunagar+District,+Tamil+Nadu"
+                 target="_blank" rel="noopener" class="btn-action">
+                <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUB-PAGES 1-4 -->
+    <section class="card-dark">
+      <h2 class="card-heading"><i class="fa-solid fa-layer-group"></i> Sub-Pages</h2>
+      <p>Explore our specialised consultation areas and the astrology study center:</p>
+
+      <div class="subpages-grid">
+        <a href="thirumana-porutham.html" class="subpage-link">
+          <h3><span class="num">1</span> Thirumana Porutham</h3>
+          <p>Marriage compatibility matching, Papa-Dosha Samyam, and star-based horoscope matching.</p>
+        </a>
+
+        <a href="prasannam.html" class="subpage-link">
+          <h3><span class="num">2</span> Prasannam</h3>
+          <p>Prasannam astrology consultation for immediate queries and timely guidance.</p>
+        </a>
+
+        <a href="vastu.html" class="subpage-link">
+          <h3><span class="num">3</span> Vastu</h3>
+          <p>Vastu Shastra consultation for residential, commercial, and traditional spatial alignment.</p>
+        </a>
+
+        <a href="study-center.html" class="subpage-link">
+          <h3><span class="num">4</span> Study Center (Astrology)</h3>
+          <p>Astrology courses, resources, programmes offered, and study center contact.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- STUDY CENTER 4.1 / 4.2 / 4.3 -->
+    <section class="card">
+      <h2 class="card-heading"><i class="fa-solid fa-graduation-cap"></i> Study Center (Astrology) — 4.1 / 4.2 / 4.3</h2>
+      <p>Dedicated sub-sections for students and learners:</p>
+
+      <div class="study-subgrid">
+        <div class="study-subitem">
+          <h4><i class="fa-solid fa-address-card"></i> 4.1 Contact</h4>
+          <p>Admission enquiries and direct contact for the astrology study center.</p>
+        </div>
+
+        <div class="study-subitem">
+          <h4><i class="fa-solid fa-book-open"></i> 4.2 Resources</h4>
+          <p>Panchangam methods, traditional texts, calculation tools, and learning materials.</p>
+        </div>
+
+        <div class="study-subitem">
+          <h4><i class="fa-solid fa-list-check"></i> 4.3 Programmes Offered</h4>
+          <p>Structured courses in Vedic Astrology, KP System, Nadi, Vastu, Palmistry, and Prasannam.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERALL PAYMENT -->
+    <section class="card-dark">
+      <h2 class="card-heading"><i class="fa-solid fa-credit-card"></i> Overall Payment</h2>
+      <p>Consultation and study center fees can be paid through:</p>
+
+      <div class="payment-grid">
+        <div class="payment-box">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <h4>ePay / PhonePay</h4>
+            <p>Digital UPI and mobile payment accepted for online and offline consultations.</p>
+          </div>
+        </div>
+
+        <!-- SCANNER / QR CODE PROVISION -->
+        <div class="payment-box qr-box" id="qrBox" role="button" tabindex="0" aria-expanded="false">
+          <div class="qr-header">
+            <i class="fa-solid fa-qrcode"></i>
+            <div>
+              <h4>Scanner (QR Code)</h4>
+              <p>Scan the payment QR code at the centre or during online sessions.</p>
+            </div>
+          </div>
+          <span class="qr-hint"><i class="fa-solid fa-hand-pointer"></i> Click to show QR code</span>
+
+          <div class="qr-extra">
+            <div class="qr-extra-inner">
+              <!-- PHOTO PROVISION: save your QR image as payment-qr.png in same folder -->
+              <div class="qr-frame">
+                <img
+                  src="payment-qr.png"
+                  alt="Payment QR Code – OM Sri Sakthidharan Astro Research & Training Center"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="qr-fallback" style="display:none;">
+                  <i class="fa-solid fa-qrcode"></i>
+                  <span>Payment QR<br>(payment-qr.png)</span>
+                </div>
+              </div>
+              <p class="qr-caption">Scan with any UPI app — GPay, PhonePe, Paytm, or BHIM.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <strong>OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+    Thirumana Thangavel Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India
+  </footer>
+
+</main>
+
+<script>
+  // Sidebar hamburger
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarNav = document.getElementById('sidebarNav');
+
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = sidebarNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    hamburgerBtn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  sidebarNav.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      sidebarNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+
+  // Expand/collapse consultation boxes
+  const consultCards = document.querySelectorAll('.consult-card');
+  consultCards.forEach(card => {
+    const toggle = () => {
+      const wasActive = card.classList.contains('active');
+      consultCards.forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasActive) {
+        card.classList.add('active');
+        card.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, iframe, button')) return;
+      toggle();
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  // Expand/collapse QR box
+  const qrBox = document.getElementById('qrBox');
+  if (qrBox) {
+    const toggleQr = () => {
+      const isActive = qrBox.classList.toggle('active');
+      qrBox.setAttribute('aria-expanded', isActive);
+    };
+    qrBox.addEventListener('click', toggleQr);
+    qrBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleQr();
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

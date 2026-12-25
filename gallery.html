@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | OM Sri Sakthidharan Astro Research & Training Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #fbf2e1;
+    background-image: url('about-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #10213b;
+    padding-left: 12.1%;
+    position: relative;
+  }
+
+  @media (max-width: 1200px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-image: url('about-bg.png');
+      background-position: center top;
+      padding-left: 0;
+    }
+  }
+
+  /* ===== FIXED LEFT SIDEBAR ===== */
+  .sidebar-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12.1%;
+    height: 100vh;
+    background: transparent;
+    border-right: none;
+    z-index: 100;
+  }
+
+  .brand {
+    position: absolute;
+    top: 15.6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .brand-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(10px, 1.05vw, 16px);
+    font-weight: 700;
+    color: #f6e7c4;
+  }
+  .brand-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(8px, 0.82vw, 13px);
+    color: #e4cf9f;
+  }
+
+  .nav-item {
+    position: absolute;
+    left: 5.5%;
+    width: 89%;
+    height: 4.2%;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: 0 clamp(6px, 0.85vw, 14px);
+    border-radius: 999px;
+    font-size: clamp(9px, 0.95vw, 16px);
+    font-weight: 500;
+    color: #e4d6b8;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-item:hover {
+    background: rgba(245, 223, 164, 0.14);
+    color: #f6e7c4;
+  }
+
+  .nav-item i.nav-icon {
+    font-size: clamp(9px, 1vw, 16px);
+    width: clamp(12px, 1.2vw, 20px);
+    text-align: center;
+    color: #e8d4a2;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+  .nav-item.active i.nav-icon { color: #071427; }
+
+  .nav-arrow {
+    margin-left: auto;
+    font-size: clamp(6px, 0.64vw, 11px);
+    opacity: 0.85;
+  }
+
+  /* 7 evenly spaced items from 28% to 64% (same as all other pages) */
+  .nav-home      { top: 28%; }
+  .nav-about     { top: 34%; }
+  .nav-services  { top: 40%; }
+  .nav-horoscope { top: 46%; }
+  .nav-blog      { top: 52%; }
+  .nav-gallery   { top: 58%; }
+  .nav-contact   { top: 64%; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #caa04b;
+    background: rgba(11, 26, 46, 0.92);
+    color: #f6e7c4;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 130;
+    padding: 0;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-hero {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .page-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    color: #7a5615;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .page-h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3.4vw, 42px);
+    font-weight: 700;
+    color: #0c1c36;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .page-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.25vw, 18px);
+    color: #23344f;
+    margin-bottom: 20px;
+  }
+
+  .lotus-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 400px;
+    margin: 0 auto 16px;
+  }
+  .lotus-divider .line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #b78d3b);
+  }
+  .lotus-divider .line.right {
+    background: linear-gradient(90deg, #b78d3b, transparent);
+  }
+  .lotus-divider svg { width: 26px; height: 17px; flex-shrink: 0; }
+
+  /* ===== FILTER BUTTONS ===== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .filter-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(183, 141, 59, 0.55);
+    background: rgba(251, 242, 225, 0.88);
+    color: #10213b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    background: rgba(183, 141, 59, 0.2);
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(90deg, #f5dfa4 0%, #dfbc6c 50%, #f4dfa6 100%);
+    color: #071427;
+    border-color: #9b7429;
+    box-shadow: 0 3px 10px rgba(212,168,74,0.4);
+  }
+
+  /* ===== GALLERY GRID ===== */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(251, 242, 225, 0.92);
+    border: 1.5px solid rgba(183, 141, 59, 0.55);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.26);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+  }
+
+  .gallery-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: radial-gradient(circle at center, #fbf2e1 0%, #e6d2a8 100%);
+    color: #7a5615;
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    padding: 14px;
+  }
+
+  .gallery-fallback i {
+    font-size: 2rem;
+    color: #b78d3b;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 14px 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(7, 20, 39, 0.85) 100%);
+    color: #f6e7c4;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+  }
+
+  .gallery-item.hidden {
+    display: none;
+  }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 14, 28, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 24px;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    border: 2px solid #caa04b;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    display: inline-block;
+  }
+
+  .lightbox-caption {
+    margin-top: 12px;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    color: #f6e7c4;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #caa04b;
+    background: #0b1a2e;
+    color: #f6e7c4;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 108, 43, 0.35);
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 13.5px;
+    color: #4f3a10;
+    line-height: 1.7;
+  }
+  .footer strong {
+    color: #0c1c36;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    body { padding-left: 0; }
+
+    .hamburger-btn {
+      display: flex;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+    }
+
+    .sidebar-ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 78vw;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(7, 20, 39, 0.98);
+      border-right: 1px solid rgba(202, 160, 75, 0.35);
+      box-shadow: 8px 0 26px rgba(0,0,0,0.55);
+      padding: 84px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(-105%);
+      transition: transform 0.28s ease;
+      z-index: 120;
+      overflow-y: auto;
+    }
+
+    .sidebar-ui.open { transform: translateX(0); }
+
+    .brand {
+      position: static;
+      text-align: left;
+      margin-bottom: 14px;
+      padding: 0 10px;
+    }
+    .brand-title { font-size: 15px; }
+    .brand-sub { font-size: 11px; }
+
+    .nav-item {
+      position: relative;
+      left: auto;
+      top: auto !important;
+      width: 100%;
+      height: 46px;
+      font-size: 15px;
+      padding: 0 14px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+
+    .nav-item i.nav-icon { font-size: 15px; width: 20px; }
+    .nav-arrow { font-size: 11px; }
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hamburger-btn {
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
+    }
+
+    .page-container { padding: 56px 14px 64px; }
+    .page-h1 { font-size: clamp(20px, 5vw, 28px); }
+    .page-subtitle { font-size: clamp(12px, 3vw, 15px); }
+  }
+
+  @media (max-width: 540px) {
+    .page-container { padding: 52px 12px 64px; }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation" aria-expanded="false">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<aside class="sidebar-ui" id="sidebarNav">
+  <div class="brand">
+    <div class="brand-title">OM SRI SAKTHIDHARAN</div>
+    <div class="brand-sub">Astro Research &amp; Training Center</div>
+  </div>
+
+  <a href="index.html" class="nav-item nav-home">
+    <i class="fa-solid fa-house nav-icon"></i>
+    <span>Home</span>
+  </a>
+  <a href="about.html" class="nav-item nav-about">
+    <i class="fa-regular fa-user nav-icon"></i>
+    <span>About Us</span>
+  </a>
+  <a href="services.html" class="nav-item nav-services">
+    <i class="fa-solid fa-star-of-david nav-icon"></i>
+    <span>Services</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="horoscope.html" class="nav-item nav-horoscope">
+    <i class="fa-solid fa-dharmachakra nav-icon"></i>
+    <span>Horoscope</span>
+    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+  </a>
+  <a href="blog.html" class="nav-item nav-blog">
+    <i class="fa-solid fa-award nav-icon"></i>
+    <span>Blog</span>
+  </a>
+  <a href="gallery.html" class="nav-item nav-gallery active">
+    <i class="fa-solid fa-images nav-icon"></i>
+    <span>Gallery</span>
+  </a>
+  <a href="contact.html" class="nav-item nav-contact">
+    <i class="fa-solid fa-phone nav-icon"></i>
+    <span>Contact</span>
+  </a>
+</aside>
+
+<main class="page-container">
+
+  <section class="page-hero">
+    <div class="page-eyebrow">Visual Moments &amp; Memories</div>
+    <h1 class="page-h1">Gallery</h1>
+    <p class="page-subtitle">Temple Visits, Awards, Events &amp; Astrology Study Activities</p>
+
+    <div class="lotus-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 16" fill="#caa04b">
+        <path d="M12 1 C14 6 17 8 12 13 C7 8 10 6 12 1 Z"/>
+        <path d="M12 13 C9 8 4 9 2 13 C6 14 9 14 12 13 Z" opacity="0.8"/>
+        <path d="M12 13 C15 8 20 9 22 13 C18 14 15 14 12 13 Z" opacity="0.8"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY GRID -->
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- 1 to 30 -->
+    <div class="gallery-item" data-category="awards">
+      <img src="1.jpeg" alt="Gallery 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-award"></i><span>1.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="awards">
+      <img src="2.jpeg" alt="Gallery 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-globe"></i><span>2.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="events">
+      <img src="3.jpeg" alt="Gallery 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-chalkboard-user"></i><span>3.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="centre">
+      <img src="4.jpeg" alt="Gallery 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-scroll"></i><span>4.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="5.jpeg" alt="Gallery 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-om"></i><span>5.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="awards">
+      <img src="6.jpeg" alt="Gallery 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-medal"></i><span>6.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="events">
+      <img src="7.jpeg" alt="Gallery 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-graduation-cap"></i><span>7.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="centre">
+      <img src="8.jpeg" alt="Gallery 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-hand"></i><span>8.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="9.jpeg" alt="Gallery 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>9.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="10.jpeg" alt="Gallery 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>10.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="11.jpeg" alt="Gallery 11" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>11.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="12.jpeg" alt="Gallery 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>12.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="13.jpeg" alt="Gallery 13" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>13.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="14.jpeg" alt="Gallery 14" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>14.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="15.jpeg" alt="Gallery 15" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>15.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="16.jpeg" alt="Gallery 16" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>16.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="17.jpeg" alt="Gallery 17" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>17.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="18.jpeg" alt="Gallery 18" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>18.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="19.jpeg" alt="Gallery 19" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>19.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="20.jpeg" alt="Gallery 20" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>20.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="21.jpeg" alt="Gallery 21" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>21.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="22.jpeg" alt="Gallery 22" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>22.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="23.jpeg" alt="Gallery 23" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>23.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="24.jpeg" alt="Gallery 24" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>24.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="25.jpeg" alt="Gallery 25" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>25.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="26.jpeg" alt="Gallery 26" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>26.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="27.jpeg" alt="Gallery 27" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>27.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="28.jpeg" alt="Gallery 28" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>28.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="29.jpeg" alt="Gallery 29" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>29.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+    <div class="gallery-item" data-category="divine">
+      <img src="30.jpeg" alt="Gallery 30" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="gallery-fallback" style="display:none;"><i class="fa-solid fa-feather-pointed"></i><span>30.jpeg</span></div>
+      <div class="gallery-caption">Vel Vel Muruga — Blessings &amp; Heritage</div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <strong>OM SRI SAKTHIDHARAN ASTRO RESEARCH &amp; TRAINING CENTER</strong><br>
+    Thirumana Thangavel Center® | Sivakasi, Virudhunagar District, Tamil Nadu, India
+  </footer>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="Gallery Preview">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarNav = document.getElementById('sidebarNav');
+
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = sidebarNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    hamburgerBtn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  sidebarNav.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      sidebarNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      const caption = item.querySelector('.gallery-caption')?.textContent || '';
+      if (img && img.style.display !== 'none' && img.src) {
+        lightboxImg.src = img.src;
+        lightboxImg.style.display = 'inline-block';
+        lightboxCaption.textContent = caption;
+      } else {
+        lightboxImg.style.display = 'none';
+        lightboxCaption.textContent = caption;
+      }
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+
+</body>
+</html>
